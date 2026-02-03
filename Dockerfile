@@ -30,6 +30,7 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0.102-alpine3.23 AS dotnet-sdk
 FROM composer/composer:2.9.5 AS php-composer
 FROM ghcr.io/aquasecurity/trivy:0.69.0 AS trivy
 FROM ghcr.io/yannh/kubeconform:v0.7.0 AS kubeconform
+FROM stackrox/kube-linter:v0.8.1-alpine-amd64 AS kube-linter
 
 FROM python:3.13.11-alpine3.23 AS python-base
 
@@ -367,6 +368,11 @@ COPY --from=actionlint /usr/local/bin/actionlint /usr/bin/
 
 # Install kubeconform
 COPY --from=kubeconform /kubeconform /usr/bin/
+
+#######################
+# Install kube-linter #
+#######################
+COPY --from=kube-linter /kube-linter /usr/bin
 
 #####################
 # Install clj-kondo #
