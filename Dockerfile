@@ -366,7 +366,9 @@ RUN scalafmt --version | awk ' { print $2 }' > /tmp/scalafmt-version.txt
 ######################
 COPY --from=actionlint /usr/local/bin/actionlint /usr/bin/
 
-# Install kubeconform
+#######################
+# Install kubeconform #
+#######################
 COPY --from=kubeconform /kubeconform /usr/bin/
 
 #######################
