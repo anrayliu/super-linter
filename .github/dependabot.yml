@@ -112,6 +112,7 @@ updates:
           - powershell
           - composer/composer
           - yannh/kubeconform
+          - stackrox/kube-linter
       docker-base-images:
         applies-to: version-updates
         patterns:
