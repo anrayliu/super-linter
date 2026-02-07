@@ -205,6 +205,7 @@ if [ -n "${KUBERNETES_KUBECONFORM_OPTIONS:-}" ]; then
     fatal "Error while adding options to Kubeconform command"
   fi
 fi
+LINTER_COMMANDS_ARRAY_KUBERNETES_KUBE_LINTER=(kube-linter lint --config "${KUBERNETES_KUBE_LINTER_RULES}")
 LINTER_COMMANDS_ARRAY_KOTLIN=(ktlint "{/}")
 LINTER_COMMANDS_ARRAY_LATEX=(chktex -q -l "${LATEX_LINTER_RULES}")
 LINTER_COMMANDS_ARRAY_LUA=(luacheck --config "${LUA_LINTER_RULES}")
