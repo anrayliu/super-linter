@@ -114,9 +114,10 @@ DetectCloudFormationFile() {
 
 DetectKubernetesFile() {
   FILE="${1}"
+  VALIDATION_FLAG="${2}" # e.g VALIDATE_KUBERNETES_KUBECONFORM
 
-  if [ "${VALIDATE_KUBERNETES_KUBECONFORM}" == "false" ]; then
-    debug "Don't check if ${FILE} is a Kubernetes file because VALIDATE_KUBERNETES_KUBECONFORM is: ${VALIDATE_KUBERNETES_KUBECONFORM}"
+  if [ "${!VALIDATION_FLAG}" == "false" ]; then
+    debug "Don't check if ${FILE} is a Kubernetes file because ${VALIDATION_FLAG} is: ${!VALIDATION_FLAG}"
     return 1
   fi
 

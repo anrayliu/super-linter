@@ -784,8 +784,12 @@ BuildFileArrays() {
         echo "${FILE}" >>"${FILE_ARRAYS_DIRECTORY_PATH}/file-array-OPENAPI"
       fi
 
-      if DetectKubernetesFile "${FILE}"; then
+      if DetectKubernetesFile "${FILE}" "VALIDATE_KUBERNETES_KUBECONFORM"; then
         echo "${FILE}" >>"${FILE_ARRAYS_DIRECTORY_PATH}/file-array-KUBERNETES_KUBECONFORM"
+      fi
+
+      if DetectKubernetesFile "${FILE}" "VALIDATE_KUBERNETES_KUBE_LINTER"; then
+        echo "${FILE}" >>"${FILE_ARRAYS_DIRECTORY_PATH}/file-array-KUBERNETES_KUBE_LINTER"
       fi
     else
       # Fallback option: look at the file contents
